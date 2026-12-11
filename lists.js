@@ -265,7 +265,7 @@ const KWF_CATALOG = [
         description: "Studios and sites focused on interracial or Black-performer content.",
         items: [
           "Blacked", "Blacked Raw", "BlackedRaw", "Black Spark", "Dogfart", "Dogfart Network",
-          "Interracial Pass", "Blacks On Blondes", "Black Valley Girls"
+          "Interracial Pass", "Blacks On Blondes", "Black Valley Girls", "Blcklist"
         ]
       },
       {

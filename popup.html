@@ -24,12 +24,14 @@
     .slider { width: 36px; height: 20px; border-radius: 999px; background: #9ca3af88; position: relative; transition: background .15s; }
     .slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px #0004; }
     .switch input:checked + .slider { background: var(--accent); }
+    .nuke input:checked + .slider { background: #e5484d; }
     .switch input:checked + .slider::after { transform: translateX(16px); }
   </style>
 </head>
 <body>
   <h1><img src="icons/icon-32.png" width="22" height="22" alt="" style="vertical-align:-4px;margin-right:6px">BleachBuddy</h1>
   <div class="row"><span>Filter on</span><label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label></div>
+  <div class="row"><span style="color:#e5484d;font-weight:600">Nuclear</span><label class="switch nuke"><input type="checkbox" id="nuclear"><span class="slider"></span></label></div>
   <div class="row"><span>Matches</span>
     <select id="mode"><option value="hide">Hide</option><option value="blur">Blur</option></select>
   </div>

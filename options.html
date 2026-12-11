@@ -13,11 +13,18 @@
         <h1><img src="icons/icon-32.png" width="22" height="22" alt="" style="vertical-align:-4px;margin-right:6px">BleachBuddy</h1>
         <p class="sub"><span id="summary">0 terms active</span> · hides videos whose title, tags, channel or performer match your lists</p>
       </div>
-      <label class="switch big" title="Master switch">
-        <input type="checkbox" id="enabled">
-        <span class="slider"></span>
-        <span class="switch-label">Filter on</span>
-      </label>
+      <div class="switches">
+        <label class="switch big" title="Master switch">
+          <input type="checkbox" id="enabled">
+          <span class="slider"></span>
+          <span class="switch-label">Filter on</span>
+        </label>
+        <label class="switch big nuke" title="Blocks every adult site and hides every adult search result, whatever your lists say">
+          <input type="checkbox" id="nuclear">
+          <span class="slider"></span>
+          <span class="switch-label">Nuclear</span>
+        </label>
+      </div>
     </div>
     <nav class="tabs" id="tabs">
       <button data-tab="lists" class="active">Filter lists</button>

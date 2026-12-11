@@ -169,7 +169,8 @@
   }
 
   function scan() {
-    const off = !settings.enabled || !settings.searchFilter || paused || !matcher || !matcher.size;
+    const nuke = !!settings.nuclear;
+    const off = !nuke && (!settings.enabled || !settings.searchFilter || paused || !matcher || !matcher.size);
     const seen = new Set();
     for (const extract of engine.extract) {
       let results = [];
@@ -182,7 +183,7 @@
           let host = "";
           try { host = new URL(href).hostname; } catch { /* no address */ }
           // Only results from adult sites are ever checked
-          if (isAdult(host)) term = matcher.match(kwfFold(text.replace(/\s+/g, " ")));
+          if (isAdult(host)) term = nuke ? "Nuclear: adult site" : matcher.match(kwfFold(text.replace(/\s+/g, " ")));
         }
         if (term) why.set(el, term);
         setState(el, !!term);
@@ -194,7 +195,7 @@
   }
 
   function reportBadge() {
-    const count = settings.enabled && settings.searchFilter && !paused && settings.badge ? document.querySelectorAll("[data-kwf]").length : 0;
+    const count = (settings.nuclear || (settings.enabled && settings.searchFilter && !paused)) && settings.badge ? document.querySelectorAll("[data-kwf]").length : 0;
     if (count === lastBadge) return;
     lastBadge = count;
     try {

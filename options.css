@@ -99,6 +99,10 @@ textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, SFMon
 .switch input:checked + .slider::after { transform: translateX(16px); }
 .switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
 .switch.big .switch-label { font-weight: 600; }
+.switches { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.switch.nuke input:checked + .slider { background: #e5484d; }
+.switch.nuke input:checked ~ .switch-label { color: #e5484d; }
+.switch.nuke input:focus-visible + .slider { outline-color: #e5484d; }
 
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
 .check input { margin-top: 4px; }

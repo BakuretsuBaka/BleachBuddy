@@ -11,10 +11,10 @@ for (const file of ["lists.js", "adult-sites.js", "shared.js"]) {
 }
 // `const` declarations are not properties of the context: read them out explicitly
 const g = vm.runInContext(
-  `({ KWF_CATALOG, KWF_DEFAULTS, kwfFold, kwfResolve, kwfActiveTerms, kwfActiveSites, kwfBuildMatcher, kwfParseSite, kwfSiteConditions, kwfBooruTags, kwfCatalogLists, kwfListEnabled, kwfResultUrl, kwfUrlText, kwfAdultHostTester, KWF_ADULT_HOSTS, kwfActiveExceptions })`,
+  `({ KWF_CATALOG, KWF_DEFAULTS, kwfFold, kwfResolve, kwfActiveTerms, kwfActiveSites, kwfBuildMatcher, kwfParseSite, kwfSiteConditions, kwfBooruTags, kwfCatalogLists, kwfListEnabled, kwfResultUrl, kwfUrlText, kwfAdultHostTester, KWF_ADULT_HOSTS, kwfActiveExceptions, kwfNuclearConditions })`,
   ctx
 );
-const { kwfActiveExceptions, kwfResultUrl, kwfUrlText, kwfAdultHostTester, KWF_ADULT_HOSTS, kwfFold, kwfResolve, kwfActiveTerms, kwfActiveSites, kwfBuildMatcher, kwfParseSite, kwfSiteConditions } = g;
+const { kwfNuclearConditions, kwfActiveExceptions, kwfResultUrl, kwfUrlText, kwfAdultHostTester, KWF_ADULT_HOSTS, kwfFold, kwfResolve, kwfActiveTerms, kwfActiveSites, kwfBuildMatcher, kwfParseSite, kwfSiteConditions } = g;
 
 // Objects from the vm context have another prototype: compare plain copies
 const plain = (x) => JSON.parse(JSON.stringify(x));
@@ -296,4 +296,15 @@ test("new lists use a single id each and have items", () => {
   const ids = all.map((l) => l.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const id of NEW_LISTS) assert.ok(all.find((l) => l.id === id).items.length > 20, id);
+});
+
+test("nuclear conditions cover every adult site, independent of the lists", () => {
+  const s = kwfResolve({ nuclear: true, lists: {} });
+  const conds = kwfNuclearConditions(s);
+  const hit = (url) => conds.some((c) => (c.regexFilter ? new RegExp(c.regexFilter, "i").test(url) : c.requestDomains.some((d) => new URL(url).hostname.endsWith(d))));
+  assert.ok(hit("https://www.pornhub.com/view_video.php?viewkey=1"));
+  assert.ok(hit("https://brazzers.com/"));
+  assert.ok(hit("https://some-new-site.xxx/"));
+  assert.ok(!hit("https://www.sussex.ac.uk/"));
+  assert.ok(!hit("https://en.wikipedia.org/wiki/Porn"));
 });

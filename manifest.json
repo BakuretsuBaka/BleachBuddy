@@ -351,6 +351,7 @@
     "service_worker": "background.js",
     "scripts": [
       "lists.js",
+      "adult-sites.js",
       "shared.js",
       "background.js"
     ]

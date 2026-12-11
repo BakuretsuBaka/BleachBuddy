@@ -1,6 +1,6 @@
 // Whole-site blocking: turns the active "sites" lists into declarativeNetRequest rules.
 // Chrome runs this as a service worker, Firefox as an event page (it loads lists.js and shared.js itself).
-if (typeof importScripts === "function") importScripts("lists.js", "shared.js");
+if (typeof importScripts === "function") importScripts("lists.js", "adult-sites.js", "shared.js");
 
 const api = globalThis.chrome ?? globalThis.browser;
 const call = (fn, ...args) => new Promise((resolve) => fn(...args, (res) => { void api.runtime.lastError; resolve(res); }));
@@ -21,18 +21,18 @@ async function sync() {
     const removeRuleIds = existing.map((r) => r.id);
 
     const addRules = [];
-    if (s.enabled && s.siteBlocking) {
+    if (s.nuclear || (s.enabled && s.siteBlocking)) {
       // Always a plain block. The "Site blocked" page is shown by swapping the tab (see below), because some
       // browsers (Brave) refuse a redirect from a web address to an extension page.
       const action = { type: "block" };
       let id = 1;
-      for (const cond of kwfSiteConditions(kwfActiveSites(s))) {
+      for (const cond of s.nuclear ? kwfNuclearConditions(s) : kwfSiteConditions(kwfActiveSites(s))) {
         if (cond.regexFilter) {
           // one rule the browser cannot compile must not take the others down with it
           const ok = await call(dnr.isRegexSupported.bind(dnr), { regex: cond.regexFilter, isCaseSensitive: false });
           if (!ok || !ok.isSupported) continue;
         }
-        addRules.push({ id: id++, priority: 1, action, condition: { ...cond, resourceTypes: ["main_frame"] } });
+        addRules.push({ id: id++, priority: 1, action, condition: { ...cond, resourceTypes: s.nuclear ? ["main_frame", "sub_frame"] : ["main_frame"] } });
       }
     }
     await call(dnr.updateDynamicRules.bind(dnr), { removeRuleIds, addRules });
@@ -47,11 +47,11 @@ async function sync() {
 let matcher = null;
 async function loadMatcher() {
   const s = kwfResolve(await call(api.storage.local.get.bind(api.storage.local), null));
-  if (!s.enabled || !s.siteBlocking) return (matcher = []);
+  if (!s.nuclear && (!s.enabled || !s.siteBlocking)) return (matcher = []);
   const hasPerm = !!(await call(api.permissions.contains.bind(api.permissions), { origins: ["<all_urls>"] }));
   if (!hasPerm) return (matcher = []);
   const list = [];
-  for (const c of kwfSiteConditions(kwfActiveSites(s))) {
+  for (const c of s.nuclear ? kwfNuclearConditions(s) : kwfSiteConditions(kwfActiveSites(s))) {
     if (c.regexFilter) list.push(new RegExp(c.regexFilter, "i"));
     else for (const d of c.requestDomains) list.push(new RegExp(`^https?://(?:[^/?#]*\\.)?${kwfReEscape(d)}(?::[0-9]+)?(?:[/?#]|$)`, "i"));
   }

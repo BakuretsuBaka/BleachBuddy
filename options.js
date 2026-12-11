@@ -47,6 +47,10 @@ function updateSummary() {
   const n = kwfActiveTerms(settings).length;
   const sites = kwfActiveSites(settings);
   const k = sites.domains.length + sites.words.length;
+  if (settings.nuclear) {
+    $("#summary").textContent = "Nuclear mode: every adult site is blocked and hidden from search results";
+    return;
+  }
   $("#summary").textContent = `${n} term${n === 1 ? "" : "s"} active` + (k ? ` · ${k} site${k === 1 ? "" : "s"} blocked` : "");
 }
 
@@ -388,6 +392,7 @@ function runTester() {
 
 function syncControls() {
   $("#enabled").checked = settings.enabled;
+  $("#nuclear").checked = settings.nuclear;
   $("#matchTitle").checked = settings.matchTitle;
   $("#matchTags").checked = settings.matchTags;
   $("#wholeWord").checked = settings.wholeWord;
@@ -441,6 +446,10 @@ $$("#tabs button").forEach((btn) =>
 
 $("#enabled").addEventListener("change", (e) => {
   settings.enabled = e.target.checked;
+  save();
+});
+$("#nuclear").addEventListener("change", (e) => {
+  settings.nuclear = e.target.checked;
   save();
 });
 $("#clearCache").addEventListener("click", () => {
@@ -600,7 +609,7 @@ $("#saveExtra").addEventListener("click", () => {
 // The popup can change the master switch and mode; keep the page in sync
 api.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  for (const key of ["enabled", "mode", "pausedSites"]) if (changes[key]) settings[key] = changes[key].newValue;
+  for (const key of ["enabled", "nuclear", "mode", "pausedSites"]) if (changes[key]) settings[key] = changes[key].newValue;
   syncControls();
 });
 

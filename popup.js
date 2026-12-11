@@ -4,10 +4,12 @@ const $ = (id) => document.getElementById(id);
 api.storage.local.get(null, (res) => {
   const s = kwfResolve(res);
   $("enabled").checked = s.enabled;
+  $("nuclear").checked = s.nuclear;
   $("mode").value = s.mode;
 });
 
 $("enabled").addEventListener("change", (e) => api.storage.local.set({ enabled: e.target.checked }));
+$("nuclear").addEventListener("change", (e) => api.storage.local.set({ nuclear: e.target.checked }));
 $("mode").addEventListener("change", (e) => api.storage.local.set({ mode: e.target.value }));
 $("open").addEventListener("click", () => {
   api.runtime.openOptionsPage();

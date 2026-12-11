@@ -4,6 +4,7 @@ const KWF_KINDS = { keywords: "Keywords", studios: "Studios", performers: "Perfo
 
 const KWF_DEFAULTS = {
   enabled: true,
+  nuclear: false,          // nuclear switch: block every adult site and hide every adult search result, whatever the lists say
   matchTitle: true,
   matchTags: true,
   wholeWord: true,
@@ -163,6 +164,27 @@ function kwfSiteConditions(sites, maxRegex = 900) {
     out.push({ regexFilter: regex, isUrlFilterCaseSensitive: false });
   }
   for (let i = 0; i < overflow.length; i += 500) out.push({ requestDomains: overflow.slice(i, i + 500) });
+  return out;
+}
+
+// Nuclear switch: every known adult site (built-in list, user-added sites, enabled "Whole sites" lists) plus anything
+// whose address looks adult. Needs adult-sites.js. Returns declarativeNetRequest conditions (RE2-safe regexes).
+const KWF_NUCLEAR_HINTS = [
+  "^https?://[^/?#]*(?:porn|hentai|xvideo|xnxx|xhamster|rule34)[^/?#]*(?::[0-9]+)?(?:[/?#].*)?$",
+  "^https?://(?:[^/?#]*[.-])?(?:xxx|sex|nsfw|r34|nudes?|milf|fuck|bdsm)(?:[.-][^/?#]*)?(?::[0-9]+)?(?:[/?#].*)?$",
+  "^https?://[^/?#]*\\.(?:xxx|porn|sex|adult)(?::[0-9]+)?(?:[/?#].*)?$"
+];
+
+function kwfNuclearConditions(s) {
+  const sites = kwfActiveSites({ ...s, lists: { ...s.lists } });
+  const domains = new Set(typeof KWF_ADULT_HOSTS !== "undefined" ? KWF_ADULT_HOSTS : []);
+  for (const d of sites.domains) domains.add(d);
+  for (const d of s.extraSites || []) {
+    const site = kwfParseSite(d);
+    if (site && site.domain) domains.add(site.domain);
+  }
+  const out = kwfSiteConditions({ domains: [...domains], words: sites.words }, 800);
+  for (const regexFilter of KWF_NUCLEAR_HINTS) out.push({ regexFilter, isUrlFilterCaseSensitive: false });
   return out;
 }
 

@@ -384,7 +384,7 @@ const KWF_CATALOG = [
         name: "Asian: nationalities (broad)",
         kind: "keywords",
         boorus: ["japanese_female", "japanese_male", "chinese_female", "chinese_male", "korean_female", "korean_male", "thai", "vietnamese", "filipina", "taiwanese", "indonesian"],
-        description: "East and Southeast Asian nationality words in many languages. Off by default because it is broad.",
+        description: "East and Southeast Asian nationality words in many languages.",
         default: false,
         items: [
           // en
@@ -423,7 +423,7 @@ const KWF_CATALOG = [
         name: "South Asian: keywords",
         kind: "keywords",
         boorus: ["indian", "desi", "south_asian"],
-        description: "Desi, Indian and related regional words. Off by default because it is broad.",
+        description: "Desi, Indian and related regional words.",
         default: false,
         items: [
           "Desi", "Indian", "Bhabhi", "Mallu", "Tamil", "Telugu", "Punjabi", "Pakistani", "Bengali", "Hindi",
@@ -1034,7 +1034,7 @@ KWF_CATALOG.push(
         name: "Threesomes & foursomes: keywords",
         kind: "keywords",
         boorus: ["threesome", "foursome", "mmf_threesome", "ffm_threesome", "mmf", "ffm"],
-        description: "Threesome vocabulary. Off by default because it is far more common. Terms starting with = are case-sensitive.",
+        description: "Threesome vocabulary. Terms starting with = are case-sensitive.",
         default: false,
         items: [
           // en
@@ -1133,7 +1133,7 @@ KWF_CATALOG.push(
         name: "Latin American nationalities (broad)",
         kind: "keywords",
         boorus: ["mexican", "brazilian", "colombian", "cuban", "puerto_rican", "venezuelan", "argentinian"],
-        description: "Mexican, Colombian, Brazilian and similar words in many languages. Off by default because it is broad.",
+        description: "Mexican, Colombian, Brazilian and similar words in many languages.",
         default: false,
         items: [
           // en
@@ -1362,7 +1362,7 @@ KWF_CATALOG.push(
 KWF_CATALOG.push({
   id: "fetish",
   name: "BDSM & fetish",
-  description: "One list per fetish, all off by default: anal, NTR and cuckold, bondage, femdom, humiliation, feet, pregnancy, lactation, hypno, giantess, inflation, vore, watersports and creampie. Switch on only the ones you want gone.",
+  description: "One list per fetish: anal, NTR and cuckold, bondage, femdom, humiliation, feet, pregnancy, lactation, hypno, giantess, inflation, vore, watersports and creampie. Switch on only the ones you want gone.",
   lists: [
     {
       id: "an-terms",
@@ -2222,7 +2222,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "lesbian",
   name: "Lesbian & yuri",
-  description: "Lesbian, girl-on-girl and yuri vocabulary in many languages. Off by default.",
+  description: "Lesbian, girl-on-girl and yuri vocabulary in many languages.",
   lists: [
     {
       id: "le-terms",
@@ -2281,7 +2281,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "age-family",
   name: "Age & family themes",
-  description: "Incest and family taboo, MILF and mature, and teen / schoolgirl framing. All off by default; step-family is its own topic.",
+  description: "Incest and family taboo, MILF and mature, and teen / schoolgirl framing. Step-family is its own topic.",
   lists: [
     {
       id: "af-incest",
@@ -2485,7 +2485,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "nonconsent",
   name: "Non-consent & forced",
-  description: "Rape, forced sex, non-con, dubcon, sleep sex and blackmail themes in many languages. Off by default.",
+  description: "Rape, forced sex, non-con, dubcon, sleep sex and blackmail themes in many languages.",
   lists: [
     {
       id: "nc-terms",
@@ -2587,7 +2587,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "body",
   name: "Body type & hair",
-  description: "One list each for BBW, big cock, big breasts, petite, redhead and blonde. All off by default; switch on only what you want gone.",
+  description: "One list each for BBW, big cock, big breasts, petite, redhead and blonde. Switch on only what you want gone.",
   lists: [
     {
       id: "bd-bbw",
@@ -2992,7 +2992,7 @@ KWF_CATALOG.push({
       id: "bd-bigass",
       name: "Big ass: keywords",
       kind: "keywords",
-      description: "Big ass, big booty and PAWG vocabulary in many languages. Off by default.",
+      description: "Big ass, big booty and PAWG vocabulary in many languages.",
       default: false,
       items: [
         "Big ass", "Huge ass", "Big booty", "Phat ass", "=PAWG", "Bubble butt", "Thick ass", "Big round ass",
@@ -3019,7 +3019,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "middle-east",
   name: "Arab & Middle Eastern",
-  description: "Arab, Muslim, hijab and Middle Eastern terms and nationalities in many languages. Off by default.",
+  description: "Arab, Muslim, hijab and Middle Eastern terms and nationalities in many languages.",
   lists: [
     {
       id: "me-terms",
@@ -3113,7 +3113,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "eastern-europe",
   name: "Russian & Eastern European",
-  description: "Russian, Ukrainian, Slavic and other Eastern European terms plus Czech studios. Off by default.",
+  description: "Russian, Ukrainian, Slavic and other Eastern European terms plus Czech studios.",
   lists: [
     {
       id: "ee-terms",
@@ -3388,7 +3388,7 @@ KWF_CATALOG.find((topic) => topic.id === "fetish").lists.push(
 KWF_CATALOG.push({
   id: "categories",
   name: "Acts & categories",
-  description: "Oral, squirting and masturbation, amateur and webcam vocabulary, plus casting-series studios. All off by default.",
+  description: "Oral, squirting and masturbation, amateur and webcam vocabulary, plus casting-series studios.",
   lists: [
     {
       id: "ac-oral",
@@ -3459,7 +3459,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "cam",
   name: "Cam & creator sites",
-  description: "Whole-site lists for live-cam sites and adult clip stores, plus a separate opt-in list for mixed creator platforms such as OnlyFans. All off by default.",
+  description: "Whole-site lists for live-cam sites and adult clip stores, plus a separate opt-in list for mixed creator platforms such as OnlyFans.",
   lists: [
     {
       id: "cam-sites",
@@ -3490,7 +3490,7 @@ KWF_CATALOG.push({
 KWF_CATALOG.push({
   id: "tubes",
   name: "Major tube sites",
-  description: "A whole-site list for the biggest tube sites, matched by brand name so mirrors are caught too. Off by default.",
+  description: "A whole-site list for the biggest tube sites, matched by brand name so mirrors are caught too.",
   lists: [
     {
       id: "tb-sites",
